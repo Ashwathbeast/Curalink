@@ -1,0 +1,179 @@
+/* ── Curalink Design System ──────────────────────────────────────────────── */
+/* Aesthetic: Dark clinical precision meets warm medical humanity             */
+/* Fonts: Syne (display) + DM Sans (body) + DM Mono (code/data)              */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  /* Core palette */
+  --bg-void:       #0a0b0e;
+  --bg-deep:       #0e1017;
+  --bg-surface:    #131620;
+  --bg-elevated:   #191d2b;
+  --bg-overlay:    #1f2436;
+  --bg-hover:      #242840;
+
+  /* Borders */
+  --border-dim:    rgba(255,255,255,0.05);
+  --border-soft:   rgba(255,255,255,0.09);
+  --border-mid:    rgba(255,255,255,0.14);
+
+  /* Accent — warm amber/gold (medical trust + warmth) */
+  --accent:        #f0a843;
+  --accent-glow:   rgba(240,168,67,0.15);
+  --accent-dim:    rgba(240,168,67,0.08);
+  --accent-light:  #f7c476;
+
+  /* Semantic colors */
+  --green:         #4ade8a;
+  --green-dim:     rgba(74,222,138,0.1);
+  --blue:          #60a5fa;
+  --blue-dim:      rgba(96,165,250,0.1);
+  --red:           #f87171;
+  --red-dim:       rgba(248,113,113,0.1);
+  --purple:        #a78bfa;
+  --purple-dim:    rgba(167,139,250,0.1);
+  --teal:          #2dd4bf;
+  --teal-dim:      rgba(45,212,191,0.1);
+
+  /* Text scale */
+  --text-bright:   #f0f2f8;
+  --text-primary:  #c8cde0;
+  --text-secondary:#8890aa;
+  --text-muted:    #565d78;
+  --text-faint:    #333b55;
+
+  /* Typography */
+  --font-display:  'Syne', sans-serif;
+  --font-body:     'DM Sans', sans-serif;
+  --font-mono:     'DM Mono', monospace;
+
+  /* Spacing */
+  --r-sm:   6px;
+  --r-md:   10px;
+  --r-lg:   16px;
+  --r-xl:   24px;
+
+  /* Shadows */
+  --shadow-sm:  0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:  0 4px 20px rgba(0,0,0,0.5);
+  --shadow-lg:  0 8px 40px rgba(0,0,0,0.6);
+  --glow-accent: 0 0 30px rgba(240,168,67,0.12);
+}
+
+html { font-size: 16px; scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-void);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Selection ── */
+::selection { background: var(--accent-glow); color: var(--accent-light); }
+
+/* ── Typography ── */
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; color: var(--text-bright); }
+
+/* ── Focus ── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Utility animations ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-dot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40% { transform: scale(1); opacity: 1; }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes scanline {
+  0% { top: -2px; }
+  100% { top: 100%; }
+}
+
+/* ── Shimmer skeleton ── */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-elevated) 25%, var(--bg-overlay) 50%, var(--bg-elevated) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: var(--r-sm);
+}
+
+/* ── Markdown content inside chat ── */
+.markdown-body { line-height: 1.75; color: var(--text-primary); }
+.markdown-body h2 {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 1.4em 0 0.5em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.markdown-body h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-bright);
+  margin: 1em 0 0.3em;
+}
+.markdown-body p { margin-bottom: 0.75em; }
+.markdown-body strong { color: var(--text-bright); font-weight: 600; }
+.markdown-body em { color: var(--text-secondary); }
+.markdown-body ul, .markdown-body ol {
+  padding-left: 1.4em;
+  margin-bottom: 0.75em;
+}
+.markdown-body li { margin-bottom: 0.3em; }
+.markdown-body code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--bg-overlay);
+  color: var(--accent-light);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  border: 1px solid var(--border-dim);
+}
+.markdown-body blockquote {
+  border-left: 3px solid var(--accent);
+  padding-left: 1em;
+  margin: 0.75em 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}

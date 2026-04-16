@@ -1,0 +1,29 @@
+services:
+  # Backend API
+  - type: web
+    name: curalink-backend
+    env: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node src/server.js
+    envVars:
+      - key: MONGODB_URI
+        fromDatabase:
+          name: curalink-db
+          property: connectionString
+      - key: NODE_ENV
+        value: production
+      - key: OLLAMA_BASE_URL
+        value: http://localhost:11434
+      - key: OLLAMA_MODEL
+        value: mistral
+      - key: HF_API_KEY
+        sync: false   # Set in Render dashboard
+      - key: FRONTEND_URL
+        sync: false   # Set to your Vercel URL
+
+  # MongoDB
+  databases:
+    - name: curalink-db
+      databaseName: curalink
+      user: curalink
